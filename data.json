@@ -1,1037 +1,287 @@
 {
   "meta": {
-    "name": "Eason 采购情报站",
+    "name": "Eason Procurement Intel Hub",
     "lastUpdated": "2026-08-11",
     "nextRefresh": "2026-09-01",
     "baseCurrency": "EUR",
-    "note": "auto=自动抓取 est=市场估算(待确认) manual=人工录入 pending=待录入"
+    "note": "auto=auto-fetched est=estimate (to confirm) manual=manually entered pending=pending entry"
   },
   "fx": {
     "date": "2026-08-11",
     "source": "ECB + open.er-api.com",
-    "rates": {
-      "EUR": 1,
-      "RSD": 117.349657,
-      "HUF": 364.043039,
-      "BAM": 1.95583,
-      "USD": 1.154805,
-      "CNY": 7.795714
-    }
+    "rates": { "EUR": 1, "RSD": 117.35, "HUF": 364.04, "BAM": 1.95583, "USD": 1.1548, "CNY": 7.7957 }
   },
   "global": {
-    "oil": {
-      "label": "布伦特原油",
-      "value": 86.92,
-      "unit": "USD/桶",
-      "date": "2026-08-11",
-      "source": "liveoilprices.com",
-      "status": "auto"
-    },
+    "oil": { "label": "Brent Crude Oil", "value": 86.92, "unit": "USD/barrel", "date": "2026-08-11", "source": "liveoilprices.com", "status": "auto" },
     "fiber": {
-      "g652d": {
-        "label": "G.652.D 通用光纤",
-        "value": 105,
-        "unit": "元/芯公里",
-        "date": "2026-07-31",
-        "source": "自建光纤价格追踪",
-        "status": "auto",
-        "note": "集采80-98，散单~105，短期98-110震荡"
-      },
-      "g657a2": {
-        "label": "G.657.A2 特种光纤",
-        "value": 240,
-        "unit": "元/芯公里",
-        "date": "2026-07-31",
-        "source": "自建光纤价格追踪",
-        "status": "auto",
-        "note": "现货230-260，高位运行"
-      },
-      "preform": {
-        "label": "光纤预制棒",
-        "value": null,
-        "unit": "元/公斤",
-        "date": null,
-        "source": "无公开报价(长协定价)",
-        "status": "pending",
-        "note": "扩产周期18-24个月，新产能2027H2释放"
-      },
-      "quartz": {
-        "label": "高纯石英砂",
-        "value": null,
-        "unit": "元/吨",
-        "date": null,
-        "source": "",
-        "status": "pending"
-      },
-      "siCl4": {
-        "label": "四氯化硅",
-        "value": null,
-        "unit": "元/吨",
-        "date": null,
-        "source": "",
-        "status": "pending"
-      }
+      "g652d": { "label": "G.652.D Standard Fiber", "value": 105, "unit": "CNY/core-km", "date": "2026-07-31", "source": "Self-tracked fiber price", "status": "auto", "note": "Procurement ~80-98, spot ~105; expected range 98-110 short-term" },
+      "g657a2": { "label": "G.657.A2 Special Fiber", "value": 240, "unit": "CNY/core-km", "date": "2026-07-31", "source": "Self-tracked fiber price", "status": "auto", "note": "Spot 230-260, high-level plateau" },
+      "preform": { "label": "Fiber Optic Preform", "value": null, "unit": "CNY/kg", "date": null, "source": "No public quotes (long-term contracts)", "status": "pending", "note": "Capacity expansion cycle 18-24 months; new capacity from H2 2027" },
+      "quartz": { "label": "High-purity Quartz Sand", "value": null, "unit": "CNY/t", "date": null, "source": "", "status": "pending" },
+      "siCl4": { "label": "Silicon Tetrachloride (SiCl4)", "value": null, "unit": "CNY/t", "date": null, "source": "", "status": "pending" }
     },
-    "rebar": {
-      "label": "钢筋(螺纹钢)",
-      "value": null,
-      "unit": "EUR/吨",
-      "date": null,
-      "source": "",
-      "status": "pending",
-      "note": "参考:匈牙利钢板S235零售~508Ft/kg(2026-08)"
-    },
-    "cement": {
-      "label": "水泥",
-      "value": null,
-      "unit": "EUR/吨",
-      "date": null,
-      "source": "",
-      "status": "pending"
-    }
+    "rebar": { "label": "Rebar (Deformed Bar)", "value": null, "unit": "EUR/t", "date": null, "source": "", "status": "pending", "note": "Ref: Hungary S235 steel plate retail ~508 HUF/kg (2026-08)" },
+    "cement": { "label": "Cement", "value": null, "unit": "EUR/t", "date": null, "source": "", "status": "pending" }
   },
   "countries": {
     "RS": {
-      "name": "塞尔维亚",
-      "flag": "🇷🇸",
-      "currency": "RSD",
-      "currencyName": "第纳尔",
-      "fxPerEur": 117.349657,
+      "name": "Serbia", "flag": "🇷🇸", "currency": "RSD", "currencyName": "Dinar", "fxPerEur": 117.35,
       "macro": {
-        "minWage": {
-          "label": "法定最低工资(2026)",
-          "value": 744,
-          "unit": "EUR/月(gross)",
-          "date": "2026-01",
-          "source": "Eurofound",
-          "status": "auto"
-        },
-        "vat": {
-          "label": "增值税 VAT",
-          "value": 20,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "cit": {
-          "label": "企业所得税",
-          "value": 15,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "diesel": {
-          "label": "柴油价格",
-          "value": 1.7,
-          "unit": "EUR/升",
-          "date": "2026-08",
-          "source": "估算",
-          "status": "est"
-        },
-        "electricity": {
-          "label": "工业电价",
-          "value": null,
-          "unit": "EUR/kWh",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "minWage": { "label": "Statutory Minimum Wage (2026)", "value": 744, "unit": "EUR/month (gross)", "date": "2026-01", "source": "Eurofound", "status": "auto" },
+        "vat": { "label": "VAT", "value": 20, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "cit": { "label": "Corporate Income Tax", "value": 15, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "diesel": { "label": "Diesel Price", "value": 1.70, "unit": "EUR/liter", "date": "2026-08", "source": "Estimate", "status": "est" },
+        "electricity": { "label": "Industrial Electricity", "value": null, "unit": "EUR/kWh", "date": null, "source": "", "status": "pending" }
       },
       "labor": {
-        "unit": "EUR/天",
+        "unit": "EUR/day",
         "roles": {
-          "ProjectManager": {
-            "label": "项目经理",
-            "expert": 150,
-            "mid": 110,
-            "junior": 80
-          },
-          "TeamLeader": {
-            "label": "班组长",
-            "expert": 110,
-            "mid": 85,
-            "junior": 60
-          },
-          "Technician": {
-            "label": "技术员",
-            "expert": 85,
-            "mid": 65,
-            "junior": 45
-          },
-          "Rigger": {
-            "label": "吊装工",
-            "expert": 80,
-            "mid": 60,
-            "junior": 42
-          },
-          "Electrician": {
-            "label": "电工",
-            "expert": 85,
-            "mid": 65,
-            "junior": 45
-          },
-          "Labor": {
-            "label": "普工",
-            "expert": 60,
-            "mid": 45,
-            "junior": 32
-          },
-          "Driver": {
-            "label": "司机",
-            "expert": 65,
-            "mid": 50,
-            "junior": 38
-          }
+          "ProjectManager": { "label": "Project Manager", "expert": 150, "mid": 110, "junior": 80 },
+          "TeamLeader": { "label": "Team Leader", "expert": 110, "mid": 85, "junior": 60 },
+          "Technician": { "label": "Technician", "expert": 85, "mid": 65, "junior": 45 },
+          "Rigger": { "label": "Rigger", "expert": 80, "mid": 60, "junior": 42 },
+          "Electrician": { "label": "Electrician", "expert": 85, "mid": 65, "junior": 45 },
+          "Labor": { "label": "Laborer", "expert": 60, "mid": 45, "junior": 32 },
+          "Driver": { "label": "Driver", "expert": 65, "mid": 50, "junior": 38 }
         },
-        "status": "est",
-        "note": "市场估算·待确认，含雇主社保等杂费比例请按实际调整"
+        "status": "est", "note": "Market estimate · to confirm with real quotes (incl. employer social contributions where applicable)"
       },
       "vehicles": {
-        "unit": "EUR/天(含司机租赁价)",
+        "unit": "EUR/day (rental incl. driver)",
         "items": {
-          "pickup4x4": {
-            "label": "4×4皮卡",
-            "value": 65
-          },
-          "sedan": {
-            "label": "轿车",
-            "value": 35
-          },
-          "truck1t": {
-            "label": "1吨卡车",
-            "value": 45
-          },
-          "truck5t": {
-            "label": "5吨卡车",
-            "value": 95
-          },
-          "truck8t": {
-            "label": "8吨卡车",
-            "value": 130
-          },
-          "excavator": {
-            "label": "挖掘机",
-            "value": 260
-          },
-          "crane": {
-            "label": "吊车",
-            "value": 380
-          }
+          "pickup4x4": { "label": "4x4 Pickup", "value": 65 },
+          "sedan": { "label": "Sedan", "value": 35 },
+          "truck1t": { "label": "1t Truck", "value": 45 },
+          "truck5t": { "label": "5t Truck", "value": 95 },
+          "truck8t": { "label": "8t Truck", "value": 130 },
+          "excavator": { "label": "Excavator", "value": 260 },
+          "crane": { "label": "Crane", "value": 380 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
-      "warehouse": {
-        "label": "仓库租赁",
-        "value": 5,
-        "unit": "EUR/㎡/月",
-        "date": "2026-08",
-        "source": "估算",
-        "status": "est",
-        "note": "贝尔格莱德周边工业仓参考"
-      },
+      "warehouse": { "label": "Warehouse Rent", "value": 5.0, "unit": "EUR/㎡/month", "date": "2026-08", "source": "Estimate", "status": "est", "note": "Industrial warehouse, Belgrade area" },
       "ehs": {
-        "unit": "EUR/人/次(考试+取证)",
+        "unit": "EUR/person (exam + certification)",
         "items": {
-          "safety": {
-            "label": "基础安全培训证",
-            "value": 60
-          },
-          "height": {
-            "label": "高空作业证",
-            "value": 90
-          },
-          "electric": {
-            "label": "电工证",
-            "value": 100
-          },
-          "welder": {
-            "label": "焊工证",
-            "value": 110
-          },
-          "craneSignal": {
-            "label": "起重指挥证",
-            "value": 95
-          }
+          "safety": { "label": "Basic Safety Training Cert", "value": 60 },
+          "height": { "label": "Work at Height Cert", "value": 90 },
+          "electric": { "label": "Electrician License", "value": 100 },
+          "welder": { "label": "Welder Cert", "value": 110 },
+          "craneSignal": { "label": "Crane Signal Person Cert", "value": 95 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "extras": {
-        "workPermit": {
-          "label": "工作许可/签证",
-          "value": null,
-          "unit": "EUR/人",
-          "date": null,
-          "source": "",
-          "status": "pending",
-          "note": "第三国劳工工作许可+居留"
-        },
-        "accommodation": {
-          "label": "工人住宿",
-          "value": null,
-          "unit": "EUR/人/月",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "workPermit": { "label": "Work Permit / Visa", "value": null, "unit": "EUR/person", "date": null, "source": "", "status": "pending", "note": "3rd-country worker work permit + residence" },
+        "accommodation": { "label": "Worker Accommodation", "value": null, "unit": "EUR/person/month", "date": null, "source": "", "status": "pending" }
       }
     },
     "HU": {
-      "name": "匈牙利",
-      "flag": "🇭🇺",
-      "currency": "HUF",
-      "currencyName": "福林",
-      "fxPerEur": 364.043039,
+      "name": "Hungary", "flag": "🇭🇺", "currency": "HUF", "currencyName": "Forint", "fxPerEur": 364.04,
       "macro": {
-        "minWage": {
-          "label": "法定最低工资(2026)",
-          "value": 838,
-          "unit": "EUR/月(gross)",
-          "date": "2026-01",
-          "source": "Eurofound",
-          "status": "auto"
-        },
-        "vat": {
-          "label": "增值税 VAT",
-          "value": 27,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "cit": {
-          "label": "企业所得税",
-          "value": 9,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "diesel": {
-          "label": "柴油价格",
-          "value": 1.82,
-          "unit": "EUR/升",
-          "date": "2026-08-03",
-          "source": "holtankoljak.hu",
-          "status": "auto",
-          "note": "662Ft/升(2026-08-03抓取)"
-        },
-        "electricity": {
-          "label": "工业电价",
-          "value": null,
-          "unit": "EUR/kWh",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "minWage": { "label": "Statutory Minimum Wage (2026)", "value": 838, "unit": "EUR/month (gross)", "date": "2026-01", "source": "Eurofound", "status": "auto" },
+        "vat": { "label": "VAT", "value": 27, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "cit": { "label": "Corporate Income Tax", "value": 9, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "diesel": { "label": "Diesel Price", "value": 1.82, "unit": "EUR/liter", "date": "2026-08-03", "source": "holtankoljak.hu", "status": "auto", "note": "662 HUF/liter (scraped 2026-08-03)" },
+        "electricity": { "label": "Industrial Electricity", "value": null, "unit": "EUR/kWh", "date": null, "source": "", "status": "pending" }
       },
       "labor": {
-        "unit": "EUR/天",
+        "unit": "EUR/day",
         "roles": {
-          "ProjectManager": {
-            "label": "项目经理",
-            "expert": 190,
-            "mid": 140,
-            "junior": 100
-          },
-          "TeamLeader": {
-            "label": "班组长",
-            "expert": 140,
-            "mid": 105,
-            "junior": 75
-          },
-          "Technician": {
-            "label": "技术员",
-            "expert": 105,
-            "mid": 80,
-            "junior": 55
-          },
-          "Rigger": {
-            "label": "吊装工",
-            "expert": 100,
-            "mid": 75,
-            "junior": 52
-          },
-          "Electrician": {
-            "label": "电工",
-            "expert": 110,
-            "mid": 82,
-            "junior": 55
-          },
-          "Labor": {
-            "label": "普工",
-            "expert": 75,
-            "mid": 55,
-            "junior": 40
-          },
-          "Driver": {
-            "label": "司机",
-            "expert": 80,
-            "mid": 60,
-            "junior": 45
-          }
+          "ProjectManager": { "label": "Project Manager", "expert": 190, "mid": 140, "junior": 100 },
+          "TeamLeader": { "label": "Team Leader", "expert": 140, "mid": 105, "junior": 75 },
+          "Technician": { "label": "Technician", "expert": 105, "mid": 80, "junior": 55 },
+          "Rigger": { "label": "Rigger", "expert": 100, "mid": 75, "junior": 52 },
+          "Electrician": { "label": "Electrician", "expert": 110, "mid": 82, "junior": 55 },
+          "Labor": { "label": "Laborer", "expert": 75, "mid": 55, "junior": 40 },
+          "Driver": { "label": "Driver", "expert": 80, "mid": 60, "junior": 45 }
         },
-        "status": "est",
-        "note": "profession.hu 2026期望工资÷21.7天×雇主负担14.5%折算，估算·待确认"
+        "status": "est", "note": "Derived from profession.hu 2026 expected salaries /21.7 days x employer burden 14.5% · estimate, to confirm"
       },
       "vehicles": {
-        "unit": "EUR/天(含司机租赁价)",
+        "unit": "EUR/day (rental incl. driver)",
         "items": {
-          "pickup4x4": {
-            "label": "4×4皮卡",
-            "value": 80
-          },
-          "sedan": {
-            "label": "轿车",
-            "value": 42
-          },
-          "truck1t": {
-            "label": "1吨卡车",
-            "value": 55
-          },
-          "truck5t": {
-            "label": "5吨卡车",
-            "value": 115
-          },
-          "truck8t": {
-            "label": "8吨卡车",
-            "value": 155
-          },
-          "excavator": {
-            "label": "挖掘机",
-            "value": 300
-          },
-          "crane": {
-            "label": "吊车",
-            "value": 450
-          }
+          "pickup4x4": { "label": "4x4 Pickup", "value": 80 },
+          "sedan": { "label": "Sedan", "value": 42 },
+          "truck1t": { "label": "1t Truck", "value": 55 },
+          "truck5t": { "label": "5t Truck", "value": 115 },
+          "truck8t": { "label": "8t Truck", "value": 155 },
+          "excavator": { "label": "Excavator", "value": 300 },
+          "crane": { "label": "Crane", "value": 450 }
         },
-        "status": "est",
-        "note": "市场估算·待确认(参考:租车25000Ft/天≈69€)"
+        "status": "est", "note": "Market estimate · to confirm (ref: car rental 25,000 HUF/day ≈ €69)"
       },
-      "warehouse": {
-        "label": "仓库租赁",
-        "value": 5.5,
-        "unit": "EUR/㎡/月",
-        "date": "2026-08",
-        "source": "估算",
-        "status": "est",
-        "note": "布达佩斯周边工业仓参考"
-      },
+      "warehouse": { "label": "Warehouse Rent", "value": 5.5, "unit": "EUR/㎡/month", "date": "2026-08", "source": "Estimate", "status": "est", "note": "Industrial warehouse, Budapest area" },
       "ehs": {
-        "unit": "EUR/人/次(考试+取证)",
+        "unit": "EUR/person (exam + certification)",
         "items": {
-          "safety": {
-            "label": "基础安全培训证",
-            "value": 75
-          },
-          "height": {
-            "label": "高空作业证",
-            "value": 110
-          },
-          "electric": {
-            "label": "电工证",
-            "value": 120
-          },
-          "welder": {
-            "label": "焊工证",
-            "value": 130
-          },
-          "craneSignal": {
-            "label": "起重指挥证",
-            "value": 115
-          }
+          "safety": { "label": "Basic Safety Training Cert", "value": 75 },
+          "height": { "label": "Work at Height Cert", "value": 110 },
+          "electric": { "label": "Electrician License", "value": 120 },
+          "welder": { "label": "Welder Cert", "value": 130 },
+          "craneSignal": { "label": "Crane Signal Person Cert", "value": 115 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "extras": {
-        "workPermit": {
-          "label": "工作许可/签证",
-          "value": null,
-          "unit": "EUR/人",
-          "date": null,
-          "source": "",
-          "status": "pending",
-          "note": "第三国劳工工作许可(匈牙利配额紧)"
-        },
-        "accommodation": {
-          "label": "工人住宿",
-          "value": null,
-          "unit": "EUR/人/月",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "workPermit": { "label": "Work Permit / Visa", "value": null, "unit": "EUR/person", "date": null, "source": "", "status": "pending", "note": "3rd-country worker permit (tight quotas in HU)" },
+        "accommodation": { "label": "Worker Accommodation", "value": null, "unit": "EUR/person/month", "date": null, "source": "", "status": "pending" }
       }
     },
     "BA": {
-      "name": "波黑",
-      "flag": "🇧🇦",
-      "currency": "BAM",
-      "currencyName": "可兑换马克",
-      "fxPerEur": 1.95583,
+      "name": "Bosnia & Herzegovina", "flag": "🇧🇦", "currency": "BAM", "currencyName": "Convertible Mark", "fxPerEur": 1.95583,
       "macro": {
-        "minWage": {
-          "label": "法定最低工资(2026)",
-          "value": 511,
-          "unit": "EUR/月(net)",
-          "date": "2026-01",
-          "source": "wageindicator/EPSU",
-          "status": "auto",
-          "note": "RS实体1000KM净;FBiH另有标准"
-        },
-        "vat": {
-          "label": "增值税 VAT",
-          "value": 17,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "cit": {
-          "label": "企业所得税",
-          "value": 10,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "diesel": {
-          "label": "柴油价格",
-          "value": 1.65,
-          "unit": "EUR/升",
-          "date": "2026-08",
-          "source": "估算",
-          "status": "est"
-        },
-        "electricity": {
-          "label": "工业电价",
-          "value": null,
-          "unit": "EUR/kWh",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "minWage": { "label": "Statutory Minimum Wage (2026)", "value": 511, "unit": "EUR/month (net)", "date": "2026-01", "source": "wageindicator/EPSU", "status": "auto", "note": "RS entity 1,000 KM net; FBiH has a separate standard" },
+        "vat": { "label": "VAT", "value": 17, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "cit": { "label": "Corporate Income Tax", "value": 10, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "diesel": { "label": "Diesel Price", "value": 1.65, "unit": "EUR/liter", "date": "2026-08", "source": "Estimate", "status": "est" },
+        "electricity": { "label": "Industrial Electricity", "value": null, "unit": "EUR/kWh", "date": null, "source": "", "status": "pending" }
       },
       "labor": {
-        "unit": "EUR/天",
+        "unit": "EUR/day",
         "roles": {
-          "ProjectManager": {
-            "label": "项目经理",
-            "expert": 130,
-            "mid": 95,
-            "junior": 70
-          },
-          "TeamLeader": {
-            "label": "班组长",
-            "expert": 95,
-            "mid": 72,
-            "junior": 52
-          },
-          "Technician": {
-            "label": "技术员",
-            "expert": 72,
-            "mid": 55,
-            "junior": 38
-          },
-          "Rigger": {
-            "label": "吊装工",
-            "expert": 68,
-            "mid": 50,
-            "junior": 35
-          },
-          "Electrician": {
-            "label": "电工",
-            "expert": 72,
-            "mid": 55,
-            "junior": 38
-          },
-          "Labor": {
-            "label": "普工",
-            "expert": 50,
-            "mid": 38,
-            "junior": 28
-          },
-          "Driver": {
-            "label": "司机",
-            "expert": 55,
-            "mid": 42,
-            "junior": 32
-          }
+          "ProjectManager": { "label": "Project Manager", "expert": 130, "mid": 95, "junior": 70 },
+          "TeamLeader": { "label": "Team Leader", "expert": 95, "mid": 72, "junior": 52 },
+          "Technician": { "label": "Technician", "expert": 72, "mid": 55, "junior": 38 },
+          "Rigger": { "label": "Rigger", "expert": 68, "mid": 50, "junior": 35 },
+          "Electrician": { "label": "Electrician", "expert": 72, "mid": 55, "junior": 38 },
+          "Labor": { "label": "Laborer", "expert": 50, "mid": 38, "junior": 28 },
+          "Driver": { "label": "Driver", "expert": 55, "mid": 42, "junior": 32 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "vehicles": {
-        "unit": "EUR/天(含司机租赁价)",
+        "unit": "EUR/day (rental incl. driver)",
         "items": {
-          "pickup4x4": {
-            "label": "4×4皮卡",
-            "value": 55
-          },
-          "sedan": {
-            "label": "轿车",
-            "value": 30
-          },
-          "truck1t": {
-            "label": "1吨卡车",
-            "value": 40
-          },
-          "truck5t": {
-            "label": "5吨卡车",
-            "value": 80
-          },
-          "truck8t": {
-            "label": "8吨卡车",
-            "value": 110
-          },
-          "excavator": {
-            "label": "挖掘机",
-            "value": 220
-          },
-          "crane": {
-            "label": "吊车",
-            "value": 320
-          }
+          "pickup4x4": { "label": "4x4 Pickup", "value": 55 },
+          "sedan": { "label": "Sedan", "value": 30 },
+          "truck1t": { "label": "1t Truck", "value": 40 },
+          "truck5t": { "label": "5t Truck", "value": 80 },
+          "truck8t": { "label": "8t Truck", "value": 110 },
+          "excavator": { "label": "Excavator", "value": 220 },
+          "crane": { "label": "Crane", "value": 320 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
-      "warehouse": {
-        "label": "仓库租赁",
-        "value": 4,
-        "unit": "EUR/㎡/月",
-        "date": "2026-08",
-        "source": "估算",
-        "status": "est",
-        "note": "萨拉热窝/巴尼亚卢卡参考"
-      },
+      "warehouse": { "label": "Warehouse Rent", "value": 4.0, "unit": "EUR/㎡/month", "date": "2026-08", "source": "Estimate", "status": "est", "note": "Sarajevo / Banja Luka area" },
       "ehs": {
-        "unit": "EUR/人/次(考试+取证)",
+        "unit": "EUR/person (exam + certification)",
         "items": {
-          "safety": {
-            "label": "基础安全培训证",
-            "value": 50
-          },
-          "height": {
-            "label": "高空作业证",
-            "value": 75
-          },
-          "electric": {
-            "label": "电工证",
-            "value": 85
-          },
-          "welder": {
-            "label": "焊工证",
-            "value": 90
-          },
-          "craneSignal": {
-            "label": "起重指挥证",
-            "value": 80
-          }
+          "safety": { "label": "Basic Safety Training Cert", "value": 50 },
+          "height": { "label": "Work at Height Cert", "value": 75 },
+          "electric": { "label": "Electrician License", "value": 85 },
+          "welder": { "label": "Welder Cert", "value": 90 },
+          "craneSignal": { "label": "Crane Signal Person Cert", "value": 80 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "extras": {
-        "workPermit": {
-          "label": "工作许可/签证",
-          "value": null,
-          "unit": "EUR/人",
-          "date": null,
-          "source": "",
-          "status": "pending",
-          "note": "波黑两实体法规不同"
-        },
-        "accommodation": {
-          "label": "工人住宿",
-          "value": null,
-          "unit": "EUR/人/月",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "workPermit": { "label": "Work Permit / Visa", "value": null, "unit": "EUR/person", "date": null, "source": "", "status": "pending", "note": "Two entities, different regulations" },
+        "accommodation": { "label": "Worker Accommodation", "value": null, "unit": "EUR/person/month", "date": null, "source": "", "status": "pending" }
       }
     },
     "HR": {
-      "name": "克罗地亚",
-      "flag": "🇭🇷",
-      "currency": "EUR",
-      "currencyName": "欧元",
-      "fxPerEur": 1,
+      "name": "Croatia", "flag": "🇭🇷", "currency": "EUR", "currencyName": "Euro", "fxPerEur": 1,
       "macro": {
-        "minWage": {
-          "label": "法定最低工资(2026)",
-          "value": 1050,
-          "unit": "EUR/月(gross)",
-          "date": "2026-01",
-          "source": "Eurofound",
-          "status": "auto"
-        },
-        "vat": {
-          "label": "增值税 VAT",
-          "value": 25,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "cit": {
-          "label": "企业所得税",
-          "value": 18,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "diesel": {
-          "label": "柴油价格",
-          "value": 1.55,
-          "unit": "EUR/升",
-          "date": "2026-08",
-          "source": "估算",
-          "status": "est"
-        },
-        "electricity": {
-          "label": "工业电价",
-          "value": null,
-          "unit": "EUR/kWh",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "minWage": { "label": "Statutory Minimum Wage (2026)", "value": 1050, "unit": "EUR/month (gross)", "date": "2026-01", "source": "Eurofound", "status": "auto" },
+        "vat": { "label": "VAT", "value": 25, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "cit": { "label": "Corporate Income Tax", "value": 18, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "diesel": { "label": "Diesel Price", "value": 1.55, "unit": "EUR/liter", "date": "2026-08", "source": "Estimate", "status": "est" },
+        "electricity": { "label": "Industrial Electricity", "value": null, "unit": "EUR/kWh", "date": null, "source": "", "status": "pending" }
       },
       "labor": {
-        "unit": "EUR/天",
+        "unit": "EUR/day",
         "roles": {
-          "ProjectManager": {
-            "label": "项目经理",
-            "expert": 180,
-            "mid": 130,
-            "junior": 95
-          },
-          "TeamLeader": {
-            "label": "班组长",
-            "expert": 130,
-            "mid": 98,
-            "junior": 70
-          },
-          "Technician": {
-            "label": "技术员",
-            "expert": 98,
-            "mid": 75,
-            "junior": 50
-          },
-          "Rigger": {
-            "label": "吊装工",
-            "expert": 92,
-            "mid": 70,
-            "junior": 48
-          },
-          "Electrician": {
-            "label": "电工",
-            "expert": 100,
-            "mid": 76,
-            "junior": 50
-          },
-          "Labor": {
-            "label": "普工",
-            "expert": 68,
-            "mid": 50,
-            "junior": 36
-          },
-          "Driver": {
-            "label": "司机",
-            "expert": 75,
-            "mid": 55,
-            "junior": 40
-          }
+          "ProjectManager": { "label": "Project Manager", "expert": 180, "mid": 130, "junior": 95 },
+          "TeamLeader": { "label": "Team Leader", "expert": 130, "mid": 98, "junior": 70 },
+          "Technician": { "label": "Technician", "expert": 98, "mid": 75, "junior": 50 },
+          "Rigger": { "label": "Rigger", "expert": 92, "mid": 70, "junior": 48 },
+          "Electrician": { "label": "Electrician", "expert": 100, "mid": 76, "junior": 50 },
+          "Labor": { "label": "Laborer", "expert": 68, "mid": 50, "junior": 36 },
+          "Driver": { "label": "Driver", "expert": 75, "mid": 55, "junior": 40 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "vehicles": {
-        "unit": "EUR/天(含司机租赁价)",
+        "unit": "EUR/day (rental incl. driver)",
         "items": {
-          "pickup4x4": {
-            "label": "4×4皮卡",
-            "value": 75
-          },
-          "sedan": {
-            "label": "轿车",
-            "value": 40
-          },
-          "truck1t": {
-            "label": "1吨卡车",
-            "value": 50
-          },
-          "truck5t": {
-            "label": "5吨卡车",
-            "value": 105
-          },
-          "truck8t": {
-            "label": "8吨卡车",
-            "value": 145
-          },
-          "excavator": {
-            "label": "挖掘机",
-            "value": 280
-          },
-          "crane": {
-            "label": "吊车",
-            "value": 420
-          }
+          "pickup4x4": { "label": "4x4 Pickup", "value": 75 },
+          "sedan": { "label": "Sedan", "value": 40 },
+          "truck1t": { "label": "1t Truck", "value": 50 },
+          "truck5t": { "label": "5t Truck", "value": 105 },
+          "truck8t": { "label": "8t Truck", "value": 145 },
+          "excavator": { "label": "Excavator", "value": 280 },
+          "crane": { "label": "Crane", "value": 420 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
-      "warehouse": {
-        "label": "仓库租赁",
-        "value": 6,
-        "unit": "EUR/㎡/月",
-        "date": "2026-08",
-        "source": "估算",
-        "status": "est",
-        "note": "萨格勒布周边参考"
-      },
+      "warehouse": { "label": "Warehouse Rent", "value": 6.0, "unit": "EUR/㎡/month", "date": "2026-08", "source": "Estimate", "status": "est", "note": "Zagreb area" },
       "ehs": {
-        "unit": "EUR/人/次(考试+取证)",
+        "unit": "EUR/person (exam + certification)",
         "items": {
-          "safety": {
-            "label": "基础安全培训证",
-            "value": 70
-          },
-          "height": {
-            "label": "高空作业证",
-            "value": 100
-          },
-          "electric": {
-            "label": "电工证",
-            "value": 115
-          },
-          "welder": {
-            "label": "焊工证",
-            "value": 120
-          },
-          "craneSignal": {
-            "label": "起重指挥证",
-            "value": 105
-          }
+          "safety": { "label": "Basic Safety Training Cert", "value": 70 },
+          "height": { "label": "Work at Height Cert", "value": 100 },
+          "electric": { "label": "Electrician License", "value": 115 },
+          "welder": { "label": "Welder Cert", "value": 120 },
+          "craneSignal": { "label": "Crane Signal Person Cert", "value": 105 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "extras": {
-        "workPermit": {
-          "label": "工作许可/签证",
-          "value": null,
-          "unit": "EUR/人",
-          "date": null,
-          "source": "",
-          "status": "pending",
-          "note": "欧盟成员国，第三国劳工配额制"
-        },
-        "accommodation": {
-          "label": "工人住宿",
-          "value": null,
-          "unit": "EUR/人/月",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "workPermit": { "label": "Work Permit / Visa", "value": null, "unit": "EUR/person", "date": null, "source": "", "status": "pending", "note": "EU member; 3rd-country worker quota system" },
+        "accommodation": { "label": "Worker Accommodation", "value": null, "unit": "EUR/person/month", "date": null, "source": "", "status": "pending" }
       }
     },
     "SI": {
-      "name": "斯洛文尼亚",
-      "flag": "🇸🇮",
-      "currency": "EUR",
-      "currencyName": "欧元",
-      "fxPerEur": 1,
+      "name": "Slovenia", "flag": "🇸🇮", "currency": "EUR", "currencyName": "Euro", "fxPerEur": 1,
       "macro": {
-        "minWage": {
-          "label": "法定最低工资(2026)",
-          "value": 1278,
-          "unit": "EUR/月(gross)",
-          "date": "2026-01",
-          "source": "Eurofound",
-          "status": "auto",
-          "note": "13薪折算"
-        },
-        "vat": {
-          "label": "增值税 VAT",
-          "value": 22,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "cit": {
-          "label": "企业所得税",
-          "value": 22,
-          "unit": "%",
-          "date": "2026",
-          "source": "税法",
-          "status": "auto"
-        },
-        "diesel": {
-          "label": "柴油价格",
-          "value": 1.52,
-          "unit": "EUR/升",
-          "date": "2026-08",
-          "source": "估算",
-          "status": "est"
-        },
-        "electricity": {
-          "label": "工业电价",
-          "value": null,
-          "unit": "EUR/kWh",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "minWage": { "label": "Statutory Minimum Wage (2026)", "value": 1278, "unit": "EUR/month (gross)", "date": "2026-01", "source": "Eurofound", "status": "auto", "note": "Adjusted to 13 annual payments" },
+        "vat": { "label": "VAT", "value": 22, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "cit": { "label": "Corporate Income Tax", "value": 22, "unit": "%", "date": "2026", "source": "Tax law", "status": "auto" },
+        "diesel": { "label": "Diesel Price", "value": 1.52, "unit": "EUR/liter", "date": "2026-08", "source": "Estimate", "status": "est" },
+        "electricity": { "label": "Industrial Electricity", "value": null, "unit": "EUR/kWh", "date": null, "source": "", "status": "pending" }
       },
       "labor": {
-        "unit": "EUR/天",
+        "unit": "EUR/day",
         "roles": {
-          "ProjectManager": {
-            "label": "项目经理",
-            "expert": 210,
-            "mid": 155,
-            "junior": 110
-          },
-          "TeamLeader": {
-            "label": "班组长",
-            "expert": 155,
-            "mid": 115,
-            "junior": 80
-          },
-          "Technician": {
-            "label": "技术员",
-            "expert": 115,
-            "mid": 88,
-            "junior": 60
-          },
-          "Rigger": {
-            "label": "吊装工",
-            "expert": 108,
-            "mid": 82,
-            "junior": 55
-          },
-          "Electrician": {
-            "label": "电工",
-            "expert": 118,
-            "mid": 88,
-            "junior": 58
-          },
-          "Labor": {
-            "label": "普工",
-            "expert": 80,
-            "mid": 58,
-            "junior": 42
-          },
-          "Driver": {
-            "label": "司机",
-            "expert": 88,
-            "mid": 65,
-            "junior": 47
-          }
+          "ProjectManager": { "label": "Project Manager", "expert": 210, "mid": 155, "junior": 110 },
+          "TeamLeader": { "label": "Team Leader", "expert": 155, "mid": 115, "junior": 80 },
+          "Technician": { "label": "Technician", "expert": 115, "mid": 88, "junior": 60 },
+          "Rigger": { "label": "Rigger", "expert": 108, "mid": 82, "junior": 55 },
+          "Electrician": { "label": "Electrician", "expert": 118, "mid": 88, "junior": 58 },
+          "Labor": { "label": "Laborer", "expert": 80, "mid": 58, "junior": 42 },
+          "Driver": { "label": "Driver", "expert": 88, "mid": 65, "junior": 47 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "vehicles": {
-        "unit": "EUR/天(含司机租赁价)",
+        "unit": "EUR/day (rental incl. driver)",
         "items": {
-          "pickup4x4": {
-            "label": "4×4皮卡",
-            "value": 90
-          },
-          "sedan": {
-            "label": "轿车",
-            "value": 48
-          },
-          "truck1t": {
-            "label": "1吨卡车",
-            "value": 60
-          },
-          "truck5t": {
-            "label": "5吨卡车",
-            "value": 125
-          },
-          "truck8t": {
-            "label": "8吨卡车",
-            "value": 170
-          },
-          "excavator": {
-            "label": "挖掘机",
-            "value": 330
-          },
-          "crane": {
-            "label": "吊车",
-            "value": 500
-          }
+          "pickup4x4": { "label": "4x4 Pickup", "value": 90 },
+          "sedan": { "label": "Sedan", "value": 48 },
+          "truck1t": { "label": "1t Truck", "value": 60 },
+          "truck5t": { "label": "5t Truck", "value": 125 },
+          "truck8t": { "label": "8t Truck", "value": 170 },
+          "excavator": { "label": "Excavator", "value": 330 },
+          "crane": { "label": "Crane", "value": 500 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
-      "warehouse": {
-        "label": "仓库租赁",
-        "value": 7,
-        "unit": "EUR/㎡/月",
-        "date": "2026-08",
-        "source": "估算",
-        "status": "est",
-        "note": "卢布尔雅那周边参考"
-      },
+      "warehouse": { "label": "Warehouse Rent", "value": 7.0, "unit": "EUR/㎡/month", "date": "2026-08", "source": "Estimate", "status": "est", "note": "Ljubljana area" },
       "ehs": {
-        "unit": "EUR/人/次(考试+取证)",
+        "unit": "EUR/person (exam + certification)",
         "items": {
-          "safety": {
-            "label": "基础安全培训证",
-            "value": 85
-          },
-          "height": {
-            "label": "高空作业证",
-            "value": 120
-          },
-          "electric": {
-            "label": "电工证",
-            "value": 135
-          },
-          "welder": {
-            "label": "焊工证",
-            "value": 145
-          },
-          "craneSignal": {
-            "label": "起重指挥证",
-            "value": 125
-          }
+          "safety": { "label": "Basic Safety Training Cert", "value": 85 },
+          "height": { "label": "Work at Height Cert", "value": 120 },
+          "electric": { "label": "Electrician License", "value": 135 },
+          "welder": { "label": "Welder Cert", "value": 145 },
+          "craneSignal": { "label": "Crane Signal Person Cert", "value": 125 }
         },
-        "status": "est",
-        "note": "市场估算·待确认"
+        "status": "est", "note": "Market estimate · to confirm"
       },
       "extras": {
-        "workPermit": {
-          "label": "工作许可/签证",
-          "value": null,
-          "unit": "EUR/人",
-          "date": null,
-          "source": "",
-          "status": "pending",
-          "note": "欧盟成员国，第三国劳工配额制"
-        },
-        "accommodation": {
-          "label": "工人住宿",
-          "value": null,
-          "unit": "EUR/人/月",
-          "date": null,
-          "source": "",
-          "status": "pending"
-        }
+        "workPermit": { "label": "Work Permit / Visa", "value": null, "unit": "EUR/person", "date": null, "source": "", "status": "pending", "note": "EU member; 3rd-country worker quota system" },
+        "accommodation": { "label": "Worker Accommodation", "value": null, "unit": "EUR/person/month", "date": null, "source": "", "status": "pending" }
       }
     }
   }
