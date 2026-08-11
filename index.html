@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eason 采购情报站</title>
+<title>Eason Procurement Intel Hub</title>
 <style>
   :root {
     --bg: #f4f6fa;
@@ -65,7 +65,7 @@
   }
   section.card h2 .ico { font-size: 17px; }
   section.card h2 .tag { font-size: 11px; font-weight: 500; color: var(--sub); background: var(--gray-soft); padding: 2px 8px; border-radius: 10px; margin-left: auto; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   .stat {
     background: var(--gray-soft); border-radius: 10px; padding: 10px 12px; position: relative;
   }
@@ -96,7 +96,7 @@
   .fx-main .lbl { font-size: 12.5px; color: var(--sub); }
   .fx-main .val { font-size: 26px; font-weight: 800; color: var(--blue); margin-top: 4px; }
   .fx-main .val .unit { font-size: 13px; font-weight: 500; color: var(--sub); }
-  .fx-side { flex: 2 1 320px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .fx-side { flex: 2 1 320px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
   .empty { color: var(--gray); font-size: 13px; padding: 6px 0; }
   .cmp th:first-child, .cmp td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; font-weight: 600; }
   .cmp-wrap { max-height: 70vh; overflow: auto; }
@@ -106,7 +106,7 @@
   .fmt-none { color: var(--gray); }
   @media (max-width: 640px) {
     header h1 { font-size: 18px; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
     table.tbl { font-size: 12.5px; }
   }
 </style>
@@ -114,22 +114,22 @@
 <body>
 <header>
   <div class="wrap">
-    <h1>📊 Eason 采购情报站 <small>5国采购成本数据中心</small></h1>
+    <h1>📊 Eason Procurement Intel Hub <small>5-Country Cost Data Center</small></h1>
     <div class="meta">
-      <span>数据更新：<b id="m-updated">—</b></span>
-      <span>下次刷新：<b id="m-next">—</b></span>
-      <span>基准货币：<b>EUR 欧元</b></span>
+      <span>Last updated: <b id="m-updated">—</b></span>
+      <span>Next refresh: <b id="m-next">—</b></span>
+      <span>Base currency: <b>EUR</b></span>
     </div>
     <div class="legend">
-      <span><i class="dot auto"></i>自动抓取</span>
-      <span><i class="dot est"></i>估算·待确认</span>
-      <span><i class="dot pending"></i>待录入</span>
+      <span><i class="dot auto"></i>Auto-fetched</span>
+      <span><i class="dot est"></i>Estimate · to confirm</span>
+      <span><i class="dot pending"></i>Pending entry</span>
     </div>
   </div>
 </header>
 <nav class="tabs"><div class="wrap" id="tabs"></div></nav>
 <main id="main"></main>
-<footer>数据来源：ECB / open.er-api.com / Eurofound / liveoilprices.com / 自建追踪 · 每月自动刷新</footer>
+<footer>Data sources: ECB / open.er-api.com / Eurofound / liveoilprices.com / self-tracked · Auto-refreshed monthly</footer>
 <script src="app.js"></script>
 </body>
 </html>
