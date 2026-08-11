@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eason 采购情报站</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --ink: #1a2332;
+    --sub: #64748b;
+    --line: #e5eaf2;
+    --blue: #2563eb;
+    --blue-soft: #eff4ff;
+    --green: #16a34a;
+    --green-soft: #ecfdf3;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --gray: #94a3b8;
+    --gray-soft: #f1f5f9;
+    --red: #dc2626;
+    --radius: 14px;
+    --shadow: 0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5; padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f1e3d 0%, #1e3a8a 60%, #2563eb 100%);
+    color: #fff; padding: 26px 20px 20px;
+  }
+  header .wrap { max-width: 1080px; margin: 0 auto; }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+  header h1 small { font-size: 13px; font-weight: 400; opacity: .85; margin-left: 10px; }
+  header .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 10px; font-size: 12.5px; opacity: .9; }
+  header .meta b { font-weight: 600; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12); padding: 4px 10px; border-radius: 20px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.auto { background: #4ade80; }
+  .dot.est { background: #fbbf24; }
+  .dot.pending { background: #94a3b8; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  nav.tabs {
+    position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; }
+  nav.tabs button {
+    flex: 0 0 auto; border: none; background: none; padding: 10px 16px; font-size: 14.5px; cursor: pointer;
+    color: var(--sub); font-weight: 500; border-bottom: 2.5px solid transparent; transition: color .15s;
+  }
+  nav.tabs button:hover { color: var(--ink); }
+  nav.tabs button.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+  main { max-width: 1080px; margin: 0 auto; padding: 18px 16px 40px; }
+  section.card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px;
+  }
+  section.card h2 {
+    font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  }
+  section.card h2 .ico { font-size: 17px; }
+  section.card h2 .tag { font-size: 11px; font-weight: 500; color: var(--sub); background: var(--gray-soft); padding: 2px 8px; border-radius: 10px; margin-left: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .stat {
+    background: var(--gray-soft); border-radius: 10px; padding: 10px 12px; position: relative;
+  }
+  .stat .lbl { font-size: 12px; color: var(--sub); }
+  .stat .val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .stat .val .unit { font-size: 11.5px; font-weight: 500; color: var(--sub); margin-left: 3px; }
+  .stat .src { font-size: 10.5px; color: var(--gray); margin-top: 3px; }
+  .stat .badge {
+    position: absolute; top: 8px; right: 8px; font-size: 10px; padding: 1px 7px; border-radius: 9px; font-weight: 600;
+  }
+  .badge.auto { background: var(--green-soft); color: var(--green); }
+  .badge.est { background: var(--amber-soft); color: var(--amber); }
+  .badge.pending { background: var(--gray-soft); color: var(--gray); }
+  .stat .note { font-size: 10.5px; color: var(--amber); margin-top: 3px; }
+  table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.tbl th, table.tbl td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table.tbl th { font-weight: 600; color: var(--sub); font-size: 12.5px; background: var(--gray-soft); }
+  table.tbl th:first-child { border-radius: 8px 0 0 8px; }
+  table.tbl th:last-child { border-radius: 0 8px 8px 0; }
+  table.tbl tr:last-child td { border-bottom: none; }
+  table.tbl td.num, table.tbl th.num { text-align: right; }
+  .tbl-scroll { overflow-x: auto; }
+  .fx-hero { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+  .fx-main {
+    flex: 1 1 260px; background: linear-gradient(135deg, var(--blue-soft), #fff); border: 1px solid #dbe6ff;
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .fx-main .lbl { font-size: 12.5px; color: var(--sub); }
+  .fx-main .val { font-size: 26px; font-weight: 800; color: var(--blue); margin-top: 4px; }
+  .fx-main .val .unit { font-size: 13px; font-weight: 500; color: var(--sub); }
+  .fx-side { flex: 2 1 320px; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .empty { color: var(--gray); font-size: 13px; padding: 6px 0; }
+  .cmp th:first-child, .cmp td:first-child { position: sticky; left: 0; background: #fff; z-index: 1; font-weight: 600; }
+  .cmp-wrap { max-height: 70vh; overflow: auto; }
+  footer { text-align: center; color: var(--gray); font-size: 12px; padding: 20px 16px; }
+  .fmt-est { color: var(--amber); }
+  .fmt-ok { color: var(--ink); }
+  .fmt-none { color: var(--gray); }
+  @media (max-width: 640px) {
+    header h1 { font-size: 18px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    table.tbl { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📊 Eason 采购情报站 <small>5国采购成本数据中心</small></h1>
+    <div class="meta">
+      <span>数据更新：<b id="m-updated">—</b></span>
+      <span>下次刷新：<b id="m-next">—</b></span>
+      <span>基准货币：<b>EUR 欧元</b></span>
+    </div>
+    <div class="legend">
+      <span><i class="dot auto"></i>自动抓取</span>
+      <span><i class="dot est"></i>估算·待确认</span>
+      <span><i class="dot pending"></i>待录入</span>
+    </div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<main id="main"></main>
+<footer>数据来源：ECB / open.er-api.com / Eurofound / liveoilprices.com / 自建追踪 · 每月自动刷新</footer>
+<script src="app.js"></script>
+</body>
+</html>
